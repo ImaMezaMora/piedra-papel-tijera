@@ -66,14 +66,21 @@ botones.forEach(function (boton) {
 
         marcadorTexto.textContent = "Tú: " + puntosHumano + " | Máquina: " + puntosComputadora;
 
-        if (puntosHumano >= 5) {
-            resultadoTexto.textContent = "¡GANASTE EL JUEGO! 🏆";
-        } else if (puntosComputadora >= 5) {
-            resultadoTexto.textContent = "La máquina ganó el juego. 💻";
-        }
 
         // Mostramos el marcador en consola
         console.log("Marcador -> Tú: " + puntosHumano + " | Máquina: " + puntosComputadora);
+
+        if (puntosHumano >= 5) {
+            resultadoTexto.textContent = "¡GANASTE EL JUEGO! 🏆";
+            puntosHumano = 0;
+            puntosComputadora = 0;
+                marcadorTexto.textContent = "Tú: 0 | Máquina: 0";
+        } else if (puntosComputadora >= 5) {
+            resultadoTexto.textContent = "La máquina ganó el juego. 💻";
+            puntosHumano = 0;
+            puntosComputadora = 0;
+                marcadorTexto.textContent = "Tú: 0 | Máquina: 0";
+        }
     });
 
 });
